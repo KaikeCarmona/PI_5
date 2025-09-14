@@ -1,20 +1,12 @@
 import Feather from "@expo/vector-icons/Feather";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import React from "react";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
-import Animated, {
-    FadeIn,
-    FadeOut,
-    LinearTransition,
-} from "react-native-reanimated";
 
-const AnimatedTouchableOpacity =
-    Animated.createAnimatedComponent(TouchableOpacity);
-
-const PRIMARY_COLOR = "#4281e0ff";
-
-const SECONDARY_COLOR = "#fff";
+const PRIMARY_COLOR = "#075E54"; // verde WhatsApp
+const INACTIVE_COLOR = "#d1d1d1";
 
 const CustomNavBar: React.FC<BottomTabBarProps> = ({
     state,
@@ -25,14 +17,6 @@ const CustomNavBar: React.FC<BottomTabBarProps> = ({
         <View style={styles.container}>
             {state.routes.map((route, index) => {
                 if (["_sitemap", "+not-found"].includes(route.name)) return null;
-
-                const { options } = descriptors[route.key];
-                const label =
-                    options.tabBarLabel !== undefined
-                        ? options.tabBarLabel
-                        : options.title !== undefined
-                            ? options.title
-                            : route.name;
 
                 const isFocused = state.index === index;
 
@@ -49,29 +33,16 @@ const CustomNavBar: React.FC<BottomTabBarProps> = ({
                 };
 
                 return (
-                    <AnimatedTouchableOpacity
-                        layout={LinearTransition.springify().mass(0.5)}
+                    <TouchableOpacity
                         key={route.key}
                         onPress={onPress}
-                        style={[
-                            styles.tabItem,
-                            { backgroundColor: isFocused ? SECONDARY_COLOR : "transparent" },
-                        ]}
+                        style={styles.tabItem}
                     >
                         {getIconByRouteName(
                             route.name,
-                            isFocused ? PRIMARY_COLOR : SECONDARY_COLOR
+                            isFocused ? "#fff" : INACTIVE_COLOR
                         )}
-                        {isFocused && (
-                            <Animated.Text
-                                entering={FadeIn.duration(200)}
-                                exiting={FadeOut.duration(200)}
-                                style={styles.text}
-                            >
-                                {label as string}
-                            </Animated.Text>
-                        )}
-                    </AnimatedTouchableOpacity>
+                    </TouchableOpacity>
                 );
             })}
         </View>
@@ -80,47 +51,37 @@ const CustomNavBar: React.FC<BottomTabBarProps> = ({
     function getIconByRouteName(routeName: string, color: string) {
         switch (routeName) {
             case "index":
-                return <Feather name="home" size={24} color={color} />;
+                return <Feather name="home" size={28} color={color} />;
             case "remedies":
-                return <MaterialCommunityIcons name="pill" size={24} color={color} />
+                return <MaterialCommunityIcons name="pill" size={28} color={color} />;
             case "profile":
-                return <FontAwesome6 name="circle-user" size={24} color={color} />;
+                return <FontAwesome6 name="circle-user" size={28} color={color} />;
             default:
-                return <Feather name="home" size={24} color={color} />;
+                return <Feather name="home" size={28} color={color} />;
         }
     }
 };
 
 const styles = StyleSheet.create({
     container: {
-        position: "absolute",
         flexDirection: "row",
-        justifyContent: "center",
+        justifyContent: "space-around",
         alignItems: "center",
         backgroundColor: PRIMARY_COLOR,
-        width: "80%",
-        alignSelf: "center",
-        bottom: 40,
-        borderRadius: 40,
-        paddingHorizontal: 12,
-        paddingVertical: 15,
+        width: "100%",
+        height: 60,
+        position: "absolute",
+        bottom: 0,
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: 5 },
-        shadowOpacity: 0.3,
-        shadowRadius: 5,
+        shadowOffset: { width: 0, height: -2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 3,
+        elevation: 5,
     },
     tabItem: {
-        flexDirection: "row",
+        flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        height: 36,
-        paddingHorizontal: 13,
-        borderRadius: 30,
-    },
-    text: {
-        color: PRIMARY_COLOR,
-        marginLeft: 8,
-        fontWeight: "500",
     },
 });
 

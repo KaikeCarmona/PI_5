@@ -1,25 +1,42 @@
-import CardMedicines from '@/components/CardMedicines';
-import { StyleSheet, View } from 'react-native';
+import ScreenContainer from "@/components/ScreenContainer";
+import React, { useState } from "react";
+import { ScrollView, View } from "react-native";
+import AddModal from "../../../components/AddModal";
+import FloatingButton from "../../../components/FloatingButton";
+import RemedyCard from "../../../components/RemedyCardProps";
+import "../../../global.css";
 
-
-const name = "kaike"
 
 export default function HomeScreen() {
-  return (
-    <View style={styles.home_container}>
+  const [modalVisible, setModalVisible] = useState(false);
 
-      {/* Substituir o status por uma variavel de controle que verifique o banco de dados  */}
-      <CardMedicines status={true} />
-    </View>
+  return (
+    <ScreenContainer>
+      <View style={{ flex: 1, backgroundColor: "#f2f2f2" }}>
+        <ScrollView>
+          <RemedyCard
+            title="Chá de Camomila"
+            description="Ajuda a relaxar e melhorar o sono."
+            horario="15:30"
+            remedioTomado={false}
+            onPress={() => console.log("Ver mais clicado")}
+          />
+
+          <RemedyCard
+            title="Vitamina C"
+            description="Fortalece o sistema imunológico."
+            horario="09:00"
+            remedioTomado={true}
+            onPress={() => console.log("Ver mais Vitamina C")}
+          />
+        </ScrollView>
+
+        {/* Botão flutuante no canto inferior esquerdo */}
+        <FloatingButton onPress={() => setModalVisible(true)} />
+
+        {/* Modal */}
+        <AddModal visible={modalVisible} onClose={() => setModalVisible(false)} />
+      </View>
+    </ScreenContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  home_container: {
-    display: "flex",
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#f5f5f5",
-  }
-});
